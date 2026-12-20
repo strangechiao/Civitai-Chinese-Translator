@@ -193,13 +193,13 @@
 
     html.cct-ad-blocking-enabled .box-content:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]),
     html.cct-ad-blocking-enabled [style*="min-height"]:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]),
-    html.cct-ad-blocking-enabled [class*="__rail"]:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]),
+    html.cct-ad-blocking-enabled [class*="_rail"]:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]),
     html.cct-ad-blocking-enabled [style*="content-visibility"]:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]) {
       display: none !important;
     }
 
     html.cct-site-red.cct-ad-blocking-enabled:not(.cct-page-user) div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height"]:has(> div[id]:empty),
-    html.cct-site-red.cct-ad-blocking-enabled:not(.cct-page-user) [class*="__rail"]:has(> div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height"] > div[id]:empty),
+    html.cct-site-red.cct-ad-blocking-enabled:not(.cct-page-user) [class*="_rail"]:has(> div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height"] > div[id]:empty),
     html.cct-site-red.cct-ad-blocking-enabled:not(.cct-page-user) [style*="content-visibility"]:has(> div > div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height"] > div[id]:empty) {
       display: none !important;
     }
@@ -216,11 +216,11 @@
       display: none !important;
     }
 
-    html.cct-site-com.cct-ad-blocking-enabled:not(.cct-page-user) [class*="__rail"]:has(> div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height: 600px"]) {
+    html.cct-site-com.cct-ad-blocking-enabled:not(.cct-page-user) [class*="_rail"]:has(> div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height: 600px"]) {
       display: none !important;
     }
 
-    html.cct-site-com.cct-ad-blocking-enabled:not(.cct-page-user) [class*="__rail"]:empty {
+    html.cct-site-com.cct-ad-blocking-enabled:not(.cct-page-user) [class*="_rail"]:empty {
       display: none !important;
     }
 
@@ -232,11 +232,11 @@
       display: none !important;
     }
 
-    html.cct-ad-blocking-enabled.cct-ad-layout-centered [class*="__mainRegion"][class*="__withRail"] {
+    html.cct-ad-blocking-enabled.cct-ad-layout-centered [class*="_mainRegion"][class*="_withRail"] {
       grid-template-columns: minmax(0, 1fr) !important;
     }
 
-    html.cct-ad-blocking-enabled.cct-ad-layout-centered [class*="__mainRegion"][class*="__withRail"] > [class*="__contentCol"] {
+    html.cct-ad-blocking-enabled.cct-ad-layout-centered [class*="_mainRegion"][class*="_withRail"] > [class*="_contentCol"] {
       width: 100% !important;
       margin-inline: auto !important;
     }
@@ -964,11 +964,17 @@
   }
 
   function signalNativeAdBlocking() {
-    if (!location.hostname.endsWith("civitai.com") || !isAdBlockingEnabled()) return;
+    if (!location.hostname.endsWith("civitai.com") || !isAdBlockingEnabled())
+      return;
 
-    const pageWindow = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
+    const pageWindow =
+      typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
     const pageNavigator = pageWindow.navigator;
-    if (pageNavigator.brave && typeof pageNavigator.brave.isBrave === "function") return;
+    if (
+      pageNavigator.brave &&
+      typeof pageNavigator.brave.isBrave === "function"
+    )
+      return;
 
     try {
       Object.defineProperty(pageNavigator, "brave", {
@@ -985,11 +991,23 @@
   function syncAdBlockingState() {
     if (!document.documentElement) return false;
     const isUserPage = /^\/user(?:\/|$)/i.test(location.pathname);
-    document.documentElement.classList.toggle("cct-site-red", location.hostname.endsWith("civitai.red"));
-    document.documentElement.classList.toggle("cct-site-com", location.hostname.endsWith("civitai.com"));
+    document.documentElement.classList.toggle(
+      "cct-site-red",
+      location.hostname.endsWith("civitai.red"),
+    );
+    document.documentElement.classList.toggle(
+      "cct-site-com",
+      location.hostname.endsWith("civitai.com"),
+    );
     document.documentElement.classList.toggle("cct-page-user", isUserPage);
-    document.documentElement.classList.toggle("cct-ad-blocking-enabled", isAdBlockingEnabled());
-    document.documentElement.classList.toggle("cct-ad-layout-centered", isAdLayoutCenteredEnabled());
+    document.documentElement.classList.toggle(
+      "cct-ad-blocking-enabled",
+      isAdBlockingEnabled(),
+    );
+    document.documentElement.classList.toggle(
+      "cct-ad-layout-centered",
+      isAdLayoutCenteredEnabled(),
+    );
     return true;
   }
 
@@ -1005,15 +1023,23 @@
   }
 
   function hasDirectCloseButton(element) {
-    return Array.from(element.children).some((child) => child.matches && child.matches("button"));
+    return Array.from(element.children).some(
+      (child) => child.matches && child.matches("button"),
+    );
   }
 
   function isAdRail(element) {
-    return typeof element.className === "string" && element.className.includes("__rail");
+    return (
+      typeof element.className === "string" &&
+      element.className.includes("_rail")
+    );
   }
 
   function isVirtualizedAdItem(element) {
-    return element.style.position === "absolute" && element.style.contentVisibility === "auto";
+    return (
+      element.style.position === "absolute" &&
+      element.style.contentVisibility === "auto"
+    );
   }
 
   function findAdContainer(element) {
@@ -1036,21 +1062,28 @@
 
   function findAdElements(root) {
     const elements = [];
-    if (root instanceof Element && root.matches(AD_SELECTOR)) elements.push(root);
-    if (root && root.querySelectorAll) elements.push(...root.querySelectorAll(AD_SELECTOR));
+    if (root instanceof Element && root.matches(AD_SELECTOR))
+      elements.push(root);
+    if (root && root.querySelectorAll)
+      elements.push(...root.querySelectorAll(AD_SELECTOR));
     return elements;
   }
 
   function isProtectedContentContainer(element) {
     return (
       element.matches("main, #main") ||
-      Boolean(element.querySelector('[class*="EdgeImage"], [class*="EdgeVideo"], [class*="EdgeMedia"]'))
+      Boolean(
+        element.querySelector(
+          '[class*="EdgeImage"], [class*="EdgeVideo"], [class*="EdgeMedia"]',
+        ),
+      )
     );
   }
 
   function clearUnsafeAdMarkers() {
     document.querySelectorAll(`.${HIDDEN_CLASS}`).forEach((element) => {
-      if (isProtectedContentContainer(element)) element.classList.remove(HIDDEN_CLASS);
+      if (isProtectedContentContainer(element))
+        element.classList.remove(HIDDEN_CLASS);
     });
   }
 
@@ -1072,14 +1105,17 @@
     clearUnsafeAdMarkers();
 
     if (!isAdBlockingEnabled()) {
-      document.querySelectorAll(`.${HIDDEN_CLASS}`).forEach((element) => element.classList.remove(HIDDEN_CLASS));
+      document
+        .querySelectorAll(`.${HIDDEN_CLASS}`)
+        .forEach((element) => element.classList.remove(HIDDEN_CLASS));
       return;
     }
 
     findAdElements(root).forEach((element) => {
       if (!element.isConnected) return;
       const container = findAdContainer(element);
-      if (container && canHideAdContainer(container)) container.classList.add(HIDDEN_CLASS);
+      if (container && canHideAdContainer(container))
+        container.classList.add(HIDDEN_CLASS);
     });
   }
 

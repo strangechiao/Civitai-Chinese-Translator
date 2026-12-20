@@ -10,13 +10,13 @@
 
     html.cct-ad-blocking-enabled .box-content:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]),
     html.cct-ad-blocking-enabled [style*="min-height"]:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]),
-    html.cct-ad-blocking-enabled [class*="__rail"]:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]),
+    html.cct-ad-blocking-enabled [class*="_rail"]:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]),
     html.cct-ad-blocking-enabled [style*="content-visibility"]:has(a[href^="https://advertising.civitai.com/api/v1/engagement"]) {
       display: none !important;
     }
 
     html.cct-site-red.cct-ad-blocking-enabled:not(.cct-page-user) div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height"]:has(> div[id]:empty),
-    html.cct-site-red.cct-ad-blocking-enabled:not(.cct-page-user) [class*="__rail"]:has(> div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height"] > div[id]:empty),
+    html.cct-site-red.cct-ad-blocking-enabled:not(.cct-page-user) [class*="_rail"]:has(> div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height"] > div[id]:empty),
     html.cct-site-red.cct-ad-blocking-enabled:not(.cct-page-user) [style*="content-visibility"]:has(> div > div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height"] > div[id]:empty) {
       display: none !important;
     }
@@ -33,11 +33,11 @@
       display: none !important;
     }
 
-    html.cct-site-com.cct-ad-blocking-enabled:not(.cct-page-user) [class*="__rail"]:has(> div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height: 600px"]) {
+    html.cct-site-com.cct-ad-blocking-enabled:not(.cct-page-user) [class*="_rail"]:has(> div.relative.box-content.flex.flex-col.items-center.justify-center.gap-2[style*="min-height: 600px"]) {
       display: none !important;
     }
 
-    html.cct-site-com.cct-ad-blocking-enabled:not(.cct-page-user) [class*="__rail"]:empty {
+    html.cct-site-com.cct-ad-blocking-enabled:not(.cct-page-user) [class*="_rail"]:empty {
       display: none !important;
     }
 
@@ -49,11 +49,11 @@
       display: none !important;
     }
 
-    html.cct-ad-blocking-enabled.cct-ad-layout-centered [class*="__mainRegion"][class*="__withRail"] {
+    html.cct-ad-blocking-enabled.cct-ad-layout-centered [class*="_mainRegion"][class*="_withRail"] {
       grid-template-columns: minmax(0, 1fr) !important;
     }
 
-    html.cct-ad-blocking-enabled.cct-ad-layout-centered [class*="__mainRegion"][class*="__withRail"] > [class*="__contentCol"] {
+    html.cct-ad-blocking-enabled.cct-ad-layout-centered [class*="_mainRegion"][class*="_withRail"] > [class*="_contentCol"] {
       width: 100% !important;
       margin-inline: auto !important;
     }
@@ -758,4 +758,3 @@
     }
   `;
 })();
-
